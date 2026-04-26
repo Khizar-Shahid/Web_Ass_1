@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Nexus Admin</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="assets/js/auth.js"></script>
+    <script>protectRoute();</script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-layer-group" style="margin-right: 10px;"></i> Nexus Admin
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="users.html" class="menu-item"><i class="fas fa-users"></i> Users</a>
+                <a href="products.html" class="menu-item"><i class="fas fa-box"></i> Products</a>
+                <a href="analytics.html" class="menu-item"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="notifications.html" class="menu-item"><i class="fas fa-bell"></i> Notifications</a>
+                <a href="settings.html" class="menu-item active"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logout-btn" class="menu-item" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-toggle" id="mobile-toggle"><i class="fas fa-bars"></i></button>
+                    <h2 style="font-size: 1.25rem;">Settings</h2>
+                </div>
+                <div class="topbar-right">
+                    <button id="toggle-theme" class="btn" style="background:none; color: var(--text-main); font-size: 1.25rem;"><i class="fas fa-moon"></i></button>
+                    <div class="user-info">
+                        <div class="avatar" id="header-avatar">A</div>
+                        <span id="header-user-name">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="grid-cards" style="grid-template-columns: 1fr; max-width: 800px;">
+                    
+                    <!-- Profile Settings -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.5rem;">Profile Settings</h3>
+                        <div id="settings-msg" style="color: var(--success); margin-bottom: 1rem; display: none;">Settings saved successfully!</div>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="prof-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" id="prof-email" class="form-control" required readonly title="Email cannot be changed">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- Password Settings -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.5rem;">Change Password</h3>
+                        <div id="pwd-msg" style="margin-bottom: 1rem; display: none;"></div>
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label class="form-label">Current Password</label>
+                                <input type="password" id="curr-pwd" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">New Password</label>
+                                <input type="password" id="new-pwd" class="form-control" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Password</button>
+                        </form>
+                    </div>
+
+                    <!-- App Settings -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.5rem;">Application Settings</h3>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; border-top: 1px solid var(--border-color);">
+                            <div>
+                                <h4 style="margin-bottom: 0.25rem;">Dark Mode</h4>
+                                <p style="font-size: 0.875rem; color: var(--text-muted);">Toggle dark mode appearance</p>
+                            </div>
+                            <button class="btn" id="settings-theme-toggle" style="background: var(--sidebar-active); border: 1px solid var(--border-color);">Toggle Theme</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/settings.js"></script>
+</body>
+</html>
