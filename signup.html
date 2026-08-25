@@ -14,22 +14,29 @@
                 <h2>Create Account</h2>
                 <p style="color: var(--text-muted); margin-top: 0.5rem;">Join us to manage your workspace</p>
             </div>
-            <div class="auth-error" id="signup-error"></div>
-            <form id="signup-form">
-                <div class="form-group">
-                    <label class="form-label">Email Address</label>
-                    <input type="email" id="email" class="form-control" required placeholder="admin@example.com">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Password</label>
-                    <input type="password" id="password" class="form-control" required minlength="6" placeholder="At least 6 characters">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Confirm Password</label>
-                    <input type="password" id="confirm-password" class="form-control" required placeholder="Confirm password">
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; margin-top: 1rem;">Sign Up</button>
-            </form>
+            <!-- LeadConnector SaaS Registration Form Integration -->
+            <div style="width: 100%; min-height: 683px;">
+                <iframe
+                    src="https://api.leadconnectorhq.com/widget/form/sI9PxtTUM5cyu1qzRgRb"
+                    style="width:100%;height:100%;border:none;border-radius:1px"
+                    id="inline-sI9PxtTUM5cyu1qzRgRb" 
+                    data-layout="{'id':'INLINE'}"
+                    data-trigger-type="alwaysShow"
+                    data-trigger-value=""
+                    data-activation-type="alwaysActivated"
+                    data-activation-value=""
+                    data-deactivation-type="neverDeactivate"
+                    data-deactivation-value=""
+                    data-form-name="SaaS Registration"
+                    data-height="683"
+                    data-layout-iframe-id="inline-sI9PxtTUM5cyu1qzRgRb"
+                    data-form-id="sI9PxtTUM5cyu1qzRgRb"
+                    title="SaaS Registration"
+                >
+                </iframe>
+                <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+            </div>
+            
             <div style="text-align: center; margin-top: 1.5rem; font-size: 0.875rem;">
                 Already have an account? <a href="login.html" style="color: var(--primary-color); font-weight: 600;">Log in</a>
             </div>
@@ -39,28 +46,6 @@
     <script src="assets/js/auth.js"></script>
     <script>
         checkAlreadyLoggedIn();
-        document.getElementById('signup-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const confirm = document.getElementById('confirm-password').value;
-            const errorDiv = document.getElementById('signup-error');
-            
-            if (password !== confirm) {
-                errorDiv.textContent = 'Passwords do not match';
-                errorDiv.style.display = 'block';
-                return;
-            }
-
-            const res = signup(email, password);
-            if (res.success) {
-                alert('Account created successfully! Please login.');
-                window.location.href = 'login.html';
-            } else {
-                errorDiv.textContent = res.message;
-                errorDiv.style.display = 'block';
-            }
-        });
     </script>
 </body>
 </html>
